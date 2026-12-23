@@ -1,0 +1,34 @@
+%ques 01
+greetings:-
+    write('Enter your name: '),
+    read(Name),
+    write('Hello, '),write(Name),write('! Welcome to prolog'),
+    nl.
+%ques 02
+calculator :-
+    write('Enter first number: '),
+    read(A),
+    write('Enter second number: '),
+    read(B),
+    write('Select Operator (1 for +, 2 for -, 3 for *, 4 for /): '),
+    read(Choice),
+    compute(Choice, A, B, Res),
+    write('Result is: '),
+    write(Res), nl.
+
+compute(1, A, B, Res) :-
+    Res is A + B.
+compute(2, A, B, Res) :-
+    Res is A - B.
+compute(3, A, B, Res) :-
+    Res is A * B.
+compute(4, A, B, Res) :-
+    Res is A / B.
+
+%ques 03
+check_even_odd :-
+    write('Enter a number: '), read(N),
+    ( 0 is N mod 2
+    -> write('The number '), write(N), write(' is even.'), nl
+    ;  write('The number '), write(N), write(' is odd.'), nl
+    ).
